@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil - AgroFarm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-body">
+  <div class="home-container">
+    <!-- Encabezado -->
+    <header class="header-banner">
+      <div class="overlay"></div>
+      <h1 class="banner-title">Mi Perfil</h1>
+      <p class="banner-subtitle">Gestiona tu información personal</p>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="profile-container">
+      <div class="profile-card">
+        <img src="assets/icons/perfil.png" alt="Usuario" class="profile-pic" />
+        <h2 id="user-name">Usuario</h2>
+        <p id="user-role">Rol: Agricultor</p>
+
+        <div class="profile-actions">
+          <button onclick="editarPerfil()">Editar Perfil</button>
+          <button class="secondary" onclick="logout()">Cerrar Sesión</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="navbar.js"></script>
+  <script>
+    // Cargar datos del usuario almacenados
+    const role = localStorage.getItem("userRole") || "agricultor";
+    const userName = localStorage.getItem("userName") || "Juan Pérez";
+
+    document.getElementById("user-name").textContent = userName;
+    document.getElementById("user-role").textContent = "Rol: " + role.charAt(0).toUpperCase() + role.slice(1);
+
+    function editarPerfil() {
+      alert("Funcionalidad de edición próximamente 🔧");
+    }
+  </script>
+</body>
+</html>

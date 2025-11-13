@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mercado - AgroFarm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-body">
+  <div class="home-container">
+    <header class="header-banner">
+      <div class="overlay"></div>
+      <h1 class="banner-title">Mercado</h1>
+      <p class="banner-subtitle">Compra y vende productos agrícolas</p>
+    </header>
+
+    <main class="market-container" id="marketContainer">
+      <!-- contenido dinámico -->
+    </main>
+  </div>
+
+  <script src="navbar.js"></script>
+
+  <script>
+    const userRole = localStorage.getItem("userRole");
+    const marketContainer = document.getElementById("marketContainer");
+
+    if (!userRole) {
+      alert("Inicia sesión nuevamente.");
+      window.location.href = "login.html";
+    }
+
+    const productos = [
+      {
+        img: "assets/productos/product1.png",
+        nombre: "NPK 15:15:15",
+        desc: "Fertilizante universal para todo tipo de cultivos.",
+        precio: "COP $45.000",
+      },
+      {
+        img: "assets/productos/product2.jpeg",
+        nombre: "Abono Orgánico Premium",
+        desc: "Mejora la calidad del suelo y potencia el crecimiento.",
+        precio: "COP $52.000",
+      },
+    ];
+
+    if (userRole === "distribuidor") {
+      const btnAgregar = document.createElement("button");
+      btnAgregar.textContent = "➕ Agregar producto";
+      btnAgregar.classList.add("add-product-btn");
+      btnAgregar.onclick = () => alert("Funcionalidad disponible próximamente");
+      marketContainer.appendChild(btnAgregar);
+    }
+
+    productos.forEach(p => {
+      const card = document.createElement("div");
+      card.classList.add("product-card");
+      card.innerHTML = `
+        <img src="${p.img}" alt="${p.nombre}" />
+        <h3>${p.nombre}</h3>
+        <p>${p.desc}</p>
+        <span class="price">${p.precio}</span>
+        ${userRole === "agricultor" ? `<button onclick="window.location.href='pago.html'">Comprar</button>` : ""}
+      `;
+      marketContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inicio - AgroFarm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="home-body">
+  <div class="home-container">
+    <header class="header-banner">
+      <div class="overlay"></div>
+      <h1 class="banner-title" id="home-title">Bienvenido a AgroFarm</h1>
+      <p class="banner-subtitle" id="home-subtitle">Tu espacio agrícola digital</p>
+    </header>
+
+    <main class="market-container" id="home-content">
+      <!-- Contenido dinámico según el rol -->
+    </main>
+  </div>
+
+  <script src="navbar.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const role = localStorage.getItem("userRole") || "agricultor";
+      const name = localStorage.getItem("userName") || "Usuario";
+
+      const title = document.getElementById("home-title");
+      const subtitle = document.getElementById("home-subtitle");
+      const content = document.getElementById("home-content");
+
+      if (role === "distribuidor") {
+        // 🔵 Vista para Distribuidor
+        title.textContent = `Bienvenido, ${name}`;
+        subtitle.textContent = "Panel del Distribuidor";
+
+        content.innerHTML = `
+          <div class="product-card">
+            <h3>📦 Mis Productos</h3>
+            <p>Administra y controla tus productos agrícolas disponibles en el mercado.</p>
+            <button onclick="window.location.href='mercado.html'">Ver Mercado</button>
+          </div>
+
+          <div class="product-card">
+            <h3>📈 Reportes de Ventas</h3>
+            <p>Consulta tus estadísticas y reportes semanales.</p>
+            <button onclick="window.location.href='reportes.html'">Ver Reportes</button>
+          </div>
+        `;
+      } else {
+        // 🟢 Vista para Agricultor
+        title.textContent = `Hola, ${name}`;
+        subtitle.textContent = "Tu espacio agrícola digital";
+
+        content.innerHTML = `
+          <div class="product-card">
+            <h3>🛒 Mercado</h3>
+            <p>Compra fertilizantes, abonos y herramientas para tu cultivo.</p>
+            <button onclick="window.location.href='mercado.html'">Ir al Mercado</button>
+          </div>
+
+          <div class="product-card">
+            <h3>📘 Guía de Cultivo</h3>
+            <p>Aprende las mejores prácticas agrícolas y sostenibles.</p>
+            <button onclick="window.location.href='guia.html'">Ver Guía</button>
+          </div>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pago Seguro - AgroFarm</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* --- Mejoras de estilo específicas para esta página --- */
+    body {
+      background-color: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      font-family: "Poppins", sans-serif;
+      color: #333;
+    }
+
+    .payment-container {
+      flex: 1;
+      max-width: 420px;
+      width: 90%;
+      margin: 90px auto 100px;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      padding: 25px;
+      text-align: center;
+    }
+
+    .payment-header {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      margin-bottom: 25px;
+    }
+
+    .payment-header img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .payment-header .text-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .text-overlay h2 {
+      font-size: 1.8rem;
+      margin: 0;
+      font-weight: 600;
+      color: #ffde00;
+    }
+
+    .text-overlay p {
+      font-size: 1rem;
+      margin-top: 5px;
+      opacity: 0.9;
+    }
+
+    .summary {
+      text-align: left;
+      margin: 20px 0;
+      line-height: 1.6;
+    }
+
+    .summary strong {
+      color: #333;
+    }
+
+    .payment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #ccc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fafafa;
+    }
+
+    .input-group input {
+      border: none;
+      outline: none;
+      flex: 1;
+      background: transparent;
+      font-size: 0.95rem;
+    }
+
+    .input-group svg {
+      margin-right: 8px;
+      color: #777;
+    }
+
+    .pay-btn {
+      background: linear-gradient(135deg, #00b050, #009245);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-top: 10px;
+    }
+
+    .pay-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .success-msg {
+      display: none;
+      color: #008f39;
+      font-weight: 500;
+      margin-top: 10px;
+      background: #e7f9ef;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    /* Quitar contorno de navbar */
+    .navbar button {
+      border: none !important;
+      background: none !important;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <button class="back-btn" onclick="window.history.back()">← Volver</button>
+
+    <div class="payment-header">
+      <img src="assets/icons/fondo2.jpg" alt="Pago Seguro" />
+      <div class="text-overlay">
+        <h2>Pago Seguro</h2>
+        <p>Finaliza tu compra de forma rápida y protegida</p>
+      </div>
+    </div>
+
+    <div class="summary">
+      <h3>🧾 Resumen de Compra</h3>
+      <p><strong>Producto:</strong> NPK 15:15:15</p>
+      <p><strong>Precio:</strong> COP $45.000</p>
+    </div>
+
+    <form class="payment-form" id="paymentForm">
+      <div class="input-group">
+        💳 <input type="text" placeholder="Número de Tarjeta" required maxlength="19" />
+      </div>
+      <div class="input-group">
+        📅 <input type="month" required />
+      </div>
+      <div class="input-group">
+        🔒 <input type="text" placeholder="Código CVV" required maxlength="3" />
+      </div>
+      <button type="submit" class="pay-btn">💰 Pagar Ahora</button>
+      <p class="success-msg" id="successMsg">✅ Pago realizado correctamente</p>
+    </form>
+  </div>
+
+  <script src="navbar.js"></script>
+  <script>
+    document.getElementById("paymentForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("successMsg");
+      msg.style.display = "block";
+      msg.textContent = "✅ Pago realizado correctamente";
+    });
+  </script>
+</body>
+</html>

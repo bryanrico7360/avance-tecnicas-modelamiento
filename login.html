@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFarm - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container login">
+    <button class="back-btn" onclick="window.location.href='index.html'">⬅ Atrás</button>
+    <img src="assets/logo.png" alt="AgroFarm Logo" class="logo" />
+
+    <h2 class="login-title">Iniciar Sesión</h2>
+
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Correo electrónico" required />
+      <input type="password" id="password" placeholder="Contraseña" required />
+      <button type="submit" class="login-btn">Ingresar</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value;
+      const role = localStorage.getItem("userRole");
+
+      if (!role) {
+        alert("Por favor selecciona tu rol antes de iniciar sesión.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      // Guardamos el nombre del usuario
+      localStorage.setItem("userName", email.split("@")[0]);
+
+      // Redirigir al home (mismo archivo para ambos roles)
+      window.location.href = "home.html";
+    });
+  </script>
+</body>
+</html>

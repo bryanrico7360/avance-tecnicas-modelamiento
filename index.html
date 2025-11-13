@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroFarm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="static-page">
+  <div class="container">
+    <img src="assets/logo.png" alt="AgroFarm Logo" class="logo" />
+
+    <h1 class="welcome">Bienvenido A<br><span>AgroFarm</span></h1>
+
+    <div class="language-selector">
+      <span>Idioma</span>
+      <div class="lang">Español &#9776;</div>
+    </div>
+
+    <div class="roles">
+      <button class="role" onclick="selectRole('agricultor')">
+  <img src="assets/agricultor.png" alt="Agricultor" />
+  <span>Agricultor</span>
+</button>
+<button class="role" onclick="selectRole('distribuidor')">
+  <img src="assets/distribuidor.png" alt="Distribuidor" />
+  <span>Distribuidor</span>
+</button>
+
+<script>
+  function selectRole(role) {
+    localStorage.setItem("userRole", role);
+    window.location.href = "login.html";
+  }
+</script>
+
+    </div>
+
+    <button class="more-btn">Descubre Más</button>
+  </div>
+</body>
+</html>
